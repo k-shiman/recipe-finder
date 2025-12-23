@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Can I Cook?</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+    <header>
+      <h1>What can I cook?</h1>
+      <p class="subtitle">
+        Tell me what’s in your kitchen.  
+        I’ll try to make something out of it.
+      </p>
+    </header>
+
+    <div class="input-box">
+      <input 
+        type="text" 
+        id="ingredientsInput" 
+        placeholder="eggs, chicken, rice..."
+      />
+      <button id="searchBtn">Find recipes</button>
+    </div>
+
+    <div id="status" class="status hidden"></div>
+
+    <div id="recipes" class="recipes"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
