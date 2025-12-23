@@ -1,42 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>What Can I Cook?</title>
-
-  <!-- Google Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Kitchen</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <div class="app">
-    <header>
-      <h1>What can I cook?</h1>
-      <p class="subtitle">
-        Tell me what’s in your kitchen.  
-        I’ll try to make something out of it.
-      </p>
-    </header>
+    <div class="container">
+        <header>
+            <h1>What's in your kitchen?</h1>
+            <p class="subtitle">No rush. Just good food.</p>
+        </header>
 
-    <div class="input-box">
-      <input 
-        type="text" 
-        id="ingredientsInput" 
-        placeholder="eggs, chicken, rice..."
-      />
-      <button id="searchBtn">Find recipes</button>
+        <section class="search-section">
+            <div class="input-wrapper">
+                <input type="text" id="ingredientInput" placeholder="Type an ingredient and hit Enter..." autocomplete="off">
+                <button id="searchBtn">Find Recipes</button>
+            </div>
+            
+            <div id="tagsContainer" class="tags-container"></div>
+            
+            <div id="messageBox" class="message-box"></div>
+        </section>
+
+        <div id="loader" class="loader hidden">
+            <div class="breathing-circle"></div>
+        </div>
+
+        <main id="recipeGrid" class="recipe-grid"></main>
+
+        <div id="pagination" class="pagination-container"></div>
     </div>
 
-    <div id="status" class="status hidden"></div>
+    <div id="recipeModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modalBody" class="modal-body"></div>
+        </div>
+    </div>
 
-    <div id="recipes" class="recipes"></div>
-  </div>
-
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
