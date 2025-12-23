@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cozy Pixel Tavern</title>
+    <title>Pixel Tavern</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,41 +11,47 @@
 </head>
 <body>
 
-    <div id="leftSide" class="side-container left">
-        <div class="wall-texture"></div>
-        <div id="leftDecor" class="decor-column"></div>
+    <div id="fixed-background">
+        <div class="wall-layer">
+            <div class="wall-texture"></div>
+            <div class="wall-trim"></div>
+            <div class="wall-torch left-torch"><div class="torch-flame"></div><div class="torch-base"></div></div>
+            <div class="wall-torch right-torch"><div class="torch-flame"></div><div class="torch-base"></div></div>
+        </div>
+        <div class="floor-layer"></div>
     </div>
 
-    <div id="rightSide" class="side-container right">
-        <div class="wall-texture"></div>
-        <div id="rightDecor" class="decor-column"></div>
-    </div>
+    <div id="scrollable-content">
+        
+        <div id="leftDecor" class="side-container left"></div>
+        <div id="rightDecor" class="side-container right"></div>
 
-    <div class="main-book-container">
-        <header>
-            <div class="title-box">
-                <h1>PIXEL TAVERN</h1>
-                <p class="subtitle">Warm Food & Good Vibes</p>
-            </div>
-        </header>
+        <div id="bookContainer" class="main-book-container">
+            <header>
+                <div class="title-box">
+                    <h1>PIXEL TAVERN</h1>
+                    <p class="subtitle">Warm Food & Good Vibes</p>
+                </div>
+            </header>
 
-        <section class="search-area">
-            <div class="input-group">
-                <input type="text" id="ingredientInput" placeholder="What ingredients do you have?" autocomplete="off">
-                <button id="searchBtn" class="pixel-btn">COOK</button>
-            </div>
+            <section class="search-area">
+                <div class="input-group">
+                    <input type="text" id="ingredientInput" placeholder="Enter ingredient..." autocomplete="off">
+                    <button id="searchBtn" class="pixel-btn">COOK</button>
+                </div>
 
-            <div class="quick-inventory">
-                <span class="inventory-label">Pantry:</span>
-                <div id="quickAddContainer" class="inventory-slots"></div>
-            </div>
-            
-            <div id="tagsContainer" class="tags-container"></div>
-            <div id="messageBox" class="message-box"></div>
-        </section>
+                <div class="quick-inventory">
+                    <span class="inventory-label">Pantry:</span>
+                    <div id="quickAddContainer" class="inventory-slots"></div>
+                </div>
+                
+                <div id="tagsContainer" class="tags-container"></div>
+                <div id="messageBox" class="message-box"></div>
+            </section>
 
-        <main id="recipeGrid" class="recipe-grid"></main>
-        <div id="pagination" class="pagination-container"></div>
+            <main id="recipeGrid" class="recipe-grid"></main>
+            <div id="pagination" class="pagination-container"></div>
+        </div>
     </div>
 
     <div id="recipeModal" class="modal hidden">
