@@ -13,43 +13,50 @@ const closeBtn = document.querySelector('.close-btn');
 const leftDecor = document.getElementById('leftDecor');
 const rightDecor = document.getElementById('rightDecor');
 
-// Продукты для инвентаря
+// Продукты
 const commonIngredients = [
     "Chicken", "Beef", "Pork", "Rice", "Potato", 
     "Cheese", "Eggs", "Tomato", "Carrot", "Bread", "Fish", "Milk"
 ];
 
-// Еда для столов (Эмодзи)
-const tableFoodItems = ["🍗", "🥩", "🍞", "🧀", "🥧", "🥣", "🥗", "🥘", "🍺", "🍷", "🍰", "🍎"];
+// Еда для столов
+const tableFoodItems = ["🍗", "🥩", "🍞", "🧀", "🥧", "🥣", "🥗", "🥘", "🍺", "🍷", "🍰", "🍎", "🥐", "🍖"];
 
 let tags = [];
 let allRecipes = [];
 const itemsPerPage = 8;
 let currentPage = 1;
 
-// --- 1. ЛОГИКА БЕСКОНЕЧНЫХ СТОЛОВ ---
+// --- ЛОГИКА СТОЛОВ (ОБНОВЛЕННАЯ) ---
 function createTableSection(isRightSide) {
     const section = document.createElement('div');
     section.classList.add('table-section');
 
-    // Шанс 40% что будет еда
-    if (Math.random() > 0.6) {
+    // 1. Еда (ОЧЕНЬ МНОГО - 90% шанс)
+    if (Math.random() > 0.1) {
         const food = document.createElement('div');
         food.classList.add('pixel-food');
         food.textContent = tableFoodItems[Math.floor(Math.random() * tableFoodItems.length)];
+        // Небольшой рандомный поворот еды для живости
+        const rot = Math.floor(Math.random() * 20) - 10;
+        food.style.transform = `scale(1.1) rotate(${rot}deg)`;
         section.appendChild(food);
     }
 
-    // Стулья (чередуем или рандомно)
+    // 2. Стулья (С ДВУХ СТОРОН)
+    // 70% шанс, что в этой секции будут стулья
     if (Math.random() > 0.3) {
-        const chair = document.createElement('div');
-        chair.classList.add(isRightSide ? 'chair-right' : 'chair-left');
-        section.appendChild(chair);
+        const chairLeft = document.createElement('div');
+        chairLeft.classList.add('chair', 'left-side');
+        section.appendChild(chairLeft);
+
+        const chairRight = document.createElement('div');
+        chairRight.classList.add('chair', 'right-side');
+        section.appendChild(chairRight);
     }
 
-    // Факелы (каждые 3 секции, например)
-    // Мы просто добавим их рандомно, но редко
-    if (Math.random() > 0.85) {
+    // 3. Факел (Редко, на стене)
+    if (Math.random() > 0.9) {
         const torch = document.createElement('div');
         torch.classList.add('wall-torch');
         torch.innerHTML = '<div class="torch-flame"></div><div class="torch-base"></div>';
@@ -60,20 +67,13 @@ function createTableSection(isRightSide) {
 }
 
 function updateTableDecor() {
-    // Высота документа
-    const docHeight = Math.max(document.body.scrollHeight, document.body.offsetHeight, document.documentElement.clientHeight, document.documentElement.scrollHeight, document.documentElement.offsetHeight);
-    
-    // Высота одной секции стола (в CSS 120px)
-    const sectionHeight = 120;
-    
-    // Сколько секций нужно, чтобы закрыть высоту
-    const neededSections = Math.ceil(docHeight / sectionHeight);
+    const docHeight = Math.max(document.body.scrollHeight, document.body.offsetHeight, document.documentElement.clientHeight);
+    const sectionHeight = 130; // Высота секции из CSS
+    const neededSections = Math.ceil(docHeight / sectionHeight) + 2; // +2 про запас
 
-    // Текущее количество секций
     const currentLeft = leftDecor.children.length;
     const currentRight = rightDecor.children.length;
 
-    // Добавляем недостающие
     for (let i = currentLeft; i < neededSections; i++) {
         leftDecor.appendChild(createTableSection(false));
     }
@@ -82,13 +82,18 @@ function updateTableDecor() {
     }
 }
 
-// Обновляем столы при загрузке, ресайзе и скролле (на всякий случай)
+// Слушатели событий
 window.addEventListener('load', updateTableDecor);
 window.addEventListener('resize', updateTableDecor);
-// Вызываем обновление столов каждый раз после рендера рецептов (так как страница удлиняется)
+window.addEventListener('scroll', () => {
+    // Если домотали почти до низа, добавляем еще столов
+    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 100) {
+        updateTableDecor();
+    }
+});
 
-// --- 2. ЛОГИКА САЙТА (Стандартная) ---
 
+// --- ЛОГИКА САЙТА (СТАНДАРТ) ---
 function initQuickAdd() {
     quickAddContainer.innerHTML = '';
     commonIngredients.forEach(ing => {
@@ -127,17 +132,15 @@ window.removeTag = function(tagToRemove) {
     if (tags.length > 0) triggerSearch();
     else {
         recipeGrid.innerHTML = '';
-        messageBox.textContent = "Start cooking by adding ingredients.";
+        messageBox.textContent = "Book is empty. Add ingredients!";
         paginationContainer.innerHTML = '';
-        // Обновляем высоту столов (если контент уменьшился)
-        setTimeout(updateTableDecor, 100); 
+        setTimeout(updateTableDecor, 100);
     }
 }
 
 async function triggerSearch() {
     if (tags.length === 0) return;
-    
-    recipeGrid.innerHTML = '<div style="width:100%; text-align:center;">Looking into cookbook...</div>';
+    recipeGrid.innerHTML = '<div style="width:100%; text-align:center;">Checking pantry...</div>';
     messageBox.textContent = '';
     paginationContainer.innerHTML = '';
     
@@ -154,13 +157,12 @@ async function triggerSearch() {
             renderPagination();
         } else {
             recipeGrid.innerHTML = '';
-            messageBox.textContent = `Nothing found for "${mainTag}".`;
+            messageBox.textContent = `No recipes for "${mainTag}".`;
         }
     } catch (error) {
         recipeGrid.innerHTML = '';
-        messageBox.textContent = "Error fetching recipes.";
+        messageBox.textContent = "Magic failed (Network Error).";
     }
-    // ВАЖНО: После поиска страница могла удлиниться, обновляем столы
     setTimeout(updateTableDecor, 200);
 }
 
@@ -177,8 +179,6 @@ function renderPage(page) {
         card.onclick = () => openRecipeDetails(meal.idMeal);
         recipeGrid.appendChild(card);
     });
-    
-    // Обновляем столы
     setTimeout(updateTableDecor, 100);
 }
 
@@ -199,7 +199,7 @@ function renderPagination() {
 
 async function openRecipeDetails(id) {
     modal.classList.remove('hidden');
-    modalBody.innerHTML = 'Turning pages...';
+    modalBody.innerHTML = 'Opening...';
     try {
         const res = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`);
         const data = await res.json();
@@ -218,7 +218,7 @@ async function openRecipeDetails(id) {
             <h3>Instructions:</h3>
             <p style="white-space:pre-line;">${meal.strInstructions}</p>
         `;
-    } catch(e) { modalBody.textContent = 'Error.'; }
+    } catch(e) { modalBody.textContent = 'Page is torn (Error).'; }
 }
 
 closeBtn.onclick = () => modal.classList.add('hidden');
