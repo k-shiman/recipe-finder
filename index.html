@@ -3,43 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cozy Kitchen</title>
+    <title>Cozy Pixel Tavern</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <div class="container">
+    <div id="leftSide" class="side-container left">
+        <div class="wall-texture"></div>
+        <div id="leftDecor" class="decor-column"></div>
+    </div>
+
+    <div id="rightSide" class="side-container right">
+        <div class="wall-texture"></div>
+        <div id="rightDecor" class="decor-column"></div>
+    </div>
+
+    <div class="main-book-container">
         <header>
-            <h1>What's in your kitchen?</h1>
-            <p class="subtitle">No rush. Just good food.</p>
+            <div class="title-box">
+                <h1>PIXEL TAVERN</h1>
+                <p class="subtitle">Warm Food & Good Vibes</p>
+            </div>
         </header>
 
-        <section class="search-section">
-            <div class="input-wrapper">
-                <input type="text" id="ingredientInput" placeholder="Type an ingredient and hit Enter..." autocomplete="off">
-                <button id="searchBtn">Find Recipes</button>
+        <section class="search-area">
+            <div class="input-group">
+                <input type="text" id="ingredientInput" placeholder="What ingredients do you have?" autocomplete="off">
+                <button id="searchBtn" class="pixel-btn">COOK</button>
+            </div>
+
+            <div class="quick-inventory">
+                <span class="inventory-label">Pantry:</span>
+                <div id="quickAddContainer" class="inventory-slots"></div>
             </div>
             
             <div id="tagsContainer" class="tags-container"></div>
-            
             <div id="messageBox" class="message-box"></div>
         </section>
 
-        <div id="loader" class="loader hidden">
-            <div class="breathing-circle"></div>
-        </div>
-
         <main id="recipeGrid" class="recipe-grid"></main>
-
         <div id="pagination" class="pagination-container"></div>
     </div>
 
     <div id="recipeModal" class="modal hidden">
-        <div class="modal-content">
-            <span class="close-btn">&times;</span>
+        <div class="modal-overlay"></div>
+        <div class="book-page">
+            <span class="close-btn">✖</span>
             <div id="modalBody" class="modal-body"></div>
         </div>
     </div>
